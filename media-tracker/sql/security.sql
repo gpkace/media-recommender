@@ -45,16 +45,16 @@ WITH CHECK OPTION;
 -- =====================================================================
 -- 2) Accounts (the DEMO password is the same for all five)
 -- =====================================================================
-CREATE USER IF NOT EXISTS 'media_reader'@'localhost'  IDENTIFIED BY 'Demo-Pass-2026!';
-CREATE USER IF NOT EXISTS 'tracking_app'@'localhost'  IDENTIFIED BY 'Demo-Pass-2026!';
-CREATE USER IF NOT EXISTS 'media_curator'@'localhost' IDENTIFIED BY 'Demo-Pass-2026!';
-CREATE USER IF NOT EXISTS 'media_lead'@'localhost'    IDENTIFIED BY 'Demo-Pass-2026!';
-CREATE USER IF NOT EXISTS 'media_intern'@'localhost'  IDENTIFIED BY 'Demo-Pass-2026!';
-ALTER USER 'media_reader'@'localhost'  IDENTIFIED BY 'Demo-Pass-2026!';   -- a re-run resets the password
-ALTER USER 'tracking_app'@'localhost'  IDENTIFIED BY 'Demo-Pass-2026!';
-ALTER USER 'media_curator'@'localhost' IDENTIFIED BY 'Demo-Pass-2026!';
-ALTER USER 'media_lead'@'localhost'    IDENTIFIED BY 'Demo-Pass-2026!';
-ALTER USER 'media_intern'@'localhost'  IDENTIFIED BY 'Demo-Pass-2026!';
+CREATE USER IF NOT EXISTS 'media_reader'@'localhost'  IDENTIFIED BY 'demo';
+CREATE USER IF NOT EXISTS 'tracking_app'@'localhost'  IDENTIFIED BY 'demo';
+CREATE USER IF NOT EXISTS 'media_curator'@'localhost' IDENTIFIED BY 'demo';
+CREATE USER IF NOT EXISTS 'media_lead'@'localhost'    IDENTIFIED BY 'demo';
+CREATE USER IF NOT EXISTS 'media_intern'@'localhost'  IDENTIFIED BY 'demo';
+ALTER USER 'media_reader'@'localhost'  IDENTIFIED BY 'demo';   -- a re-run resets the password
+ALTER USER 'tracking_app'@'localhost'  IDENTIFIED BY 'demo';
+ALTER USER 'media_curator'@'localhost' IDENTIFIED BY 'demo';
+ALTER USER 'media_lead'@'localhost'    IDENTIFIED BY 'demo';
+ALTER USER 'media_intern'@'localhost'  IDENTIFIED BY 'demo';
 
 -- Start from nothing, so a re-run also undoes whatever was granted or revoked since.
 REVOKE ALL PRIVILEGES, GRANT OPTION FROM 'media_reader'@'localhost';
