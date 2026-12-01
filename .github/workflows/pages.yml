@@ -1,0 +1,52 @@
+# Publishes the front end to GitHub Pages as a demo with sample data (no Flask or MySQL).
+# One-time setup: Settings -> Pages -> Source -> GitHub Actions.
+name: Deploy demo to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    # Only this fork publishes the demo; the workflow is skipped in other copies of the repo.
+    if: github.repository == 'gpkace/media-recommender'
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run build
+        env:
+          VITE_USE_MOCK: 'true'
+          BASE_PATH: /${{ github.event.repository.name }}/
+      # Pages shows 404.html for unknown paths, so this lets links like /groups open directly.
+      - run: cp dist/index.html dist/404.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: frontend/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
