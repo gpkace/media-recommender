@@ -27,7 +27,7 @@ So an account can use a view without holding any right on the table underneath. 
 
 ## The five accounts
 
-All are `@'localhost'` with a **demo password** (`Demo-Pass-2026!`) so the tests can log in; change it for anything real.
+All are `@'localhost'` with a **demo password** (`demo`) so the tests can log in; change it for anything real.
 
 | Account | Privilege | May do | May not |
 |---|---|---|---|

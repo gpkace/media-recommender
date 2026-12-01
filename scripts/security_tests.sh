@@ -35,7 +35,7 @@ SQL_FILE="${SQL_FILE:-$(cd ../media-tracker/sql && pwd)/security.sql}"
 [ -f "$SQL_FILE" ] || { echo "Cannot find security.sql at $SQL_FILE"; exit 1; }
 DB=media_tracker
 ROOT_USER="${ROOT_USER:-root}"
-DEMO_PW="${DEMO_PW:-Demo-Pass-2026!}"
+DEMO_PW="${DEMO_PW:-demo}"
 
 if [ -z "${ROOT_PW+x}" ]; then
     read -r -s -p "MySQL password for ${ROOT_USER} (press Enter if none): " ROOT_PW
