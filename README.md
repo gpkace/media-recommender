@@ -1,12 +1,15 @@
 # Media Tracker: Frontend implementation of a vibe-based media recommender database
 
+**Live demo:** https://gpkace.github.io/media-recommender/
+The demo uses sample data, so changes are not saved. To run the full app with MySQL, see [RUN_LOCALLY.md](RUN_LOCALLY.md).
+
+
 A MySQL database for finding books, TV shows, movies, podcasts and songs by **vibe**. Users tag media
 with vibes such as *cozy* or *melancholy*, track and review what they consume, follow friends and
 join groups that recommend media. Picking one item can suggest items of other types that share its vibes.
 
 This repository contains the conceptual design (ERD), the normalisation and minimal-basis write-ups, and the
 relational implementation as SQL (DDL, constraints, sample data, data loading, queries, tests).
-
 ![ERD](media-tracker/docs/erd/erd_full.png)
 
 ## Requirements
